@@ -1,10 +1,16 @@
 export const translations = {
   en: {
     brand: "Athene Noctua Digital",
-    headerBrand: "ATHENE NOCTUA®",
+    headerBrand: "ATHENE NOCTUA DIGITAL®",
     homeHeroHeadline: "Focused",
     homeHeroHeadlineEmphasis: "on the details that matter.",
     homeHeroDescription: "We focus on the details that make a difference.",
+    homeHeroStudio: "Independent digital studio · Greece / Global",
+    homeHeroEstablished: "EST. 2024",
+    homeHeroDiscussBrief: "Discuss your brief",
+    homeHeroExploreWork: "Explore selected work",
+    homeHeroArtworkCaption:
+      "Pattern recognition. Peripheral vision. Decisions made with the lights on.",
     home: "Home",
     about: "About",
     work: "Work",
@@ -23,10 +29,16 @@ export const translations = {
   },
   el: {
     brand: "Athene Noctua Digital",
-    headerBrand: "ATHENE NOCTUA®",
-    homeHeroHeadline: "Εστιάζουμε στις λεπτομέρειες",
+    headerBrand: "ATHENE NOCTUA DIGITAL®",
+    homeHeroHeadline: "Εστιάζουμε στις λεπτο\u00ADμέρειες",
     homeHeroHeadlineEmphasis: "που έχουν σημασία.",
     homeHeroDescription: "We focus on the details that make a difference.",
+    homeHeroStudio: "Ανεξάρτητο ψηφιακό στούντιο · Ελλάδα / Παγκοσμίως",
+    homeHeroEstablished: "ΑΠΟ ΤΟ 2024",
+    homeHeroDiscussBrief: "Συζητήστε την ιδέα σας",
+    homeHeroExploreWork: "Δείτε επιλεγμένα έργα",
+    homeHeroArtworkCaption:
+      "Αναγνώριση μοτίβων. Περιφερειακή όραση. Αποφάσεις με πλήρη επίγνωση.",
     home: "Αρχική",
     about: "Σχετικά με εμάς",
     work: "Έργα",

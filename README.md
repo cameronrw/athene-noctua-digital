@@ -51,8 +51,13 @@ npm run preview
 - `npm run build` runs `astro check` and builds the production site
 - `npm run preview` previews the built site locally
 
-Set `PUBLIC_SHOW_PROJECT_CTA=true` to show the header's "Start a project" CTA.
-The CTA is hidden when the variable is unset or set to any other value.
+The home hero uses a full-width dark atmospheric stage, with a centered
+1600px content area on desktop and stacked copy/artwork at widths up to 960px.
+Its copy is localized in `src/i18n/ui.ts`, and its Figma assets are stored in
+`public/assets/home-hero/`. Shared icons live in `src/assets/icons/`; they use
+`currentColor`, are imported as Astro SVG components, and are sized and colored
+by CSS. The hero CTAs link to the locale's `/about` and
+`/explore` routes; the explore page is not yet implemented.
 
 ## 🔧 Notes
 
