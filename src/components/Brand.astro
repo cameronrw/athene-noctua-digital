@@ -1,6 +1,6 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { getTranslations } from "@i18n/ui";
-import logoSvg from "../../public/athene-noctua-digital-logo.svg?raw";
 
 interface Props {
   locale: string;
@@ -10,9 +10,11 @@ const { locale } = Astro.props;
 const t = getTranslations(locale);
 ---
 
-<a class="brand" href="/">
-  <span class="brand-logo" aria-hidden="true" set:html={logoSvg} />
-  <span>{t.brand}</span>
+<a class="brand" href={getRelativeLocaleUrl(locale, "/")}>
+  <span class="brand-logo" aria-hidden="true">
+    <img src="/assets/navigation/owl-mark.svg" alt="" />
+  </span>
+  <span>{t.headerBrand}</span>
 </a>
 
 <style>
@@ -21,7 +23,7 @@ const t = getTranslations(locale);
     display: flex;
     font-size: 1rem;
     font-weight: normal;
-    gap: 1rem;
+    gap: 0.75rem;
     margin: 0;
     text-transform: uppercase;
 
@@ -35,8 +37,17 @@ const t = getTranslations(locale);
     --logo-accent: var(--color-lemon-lime);
 
     color: var(--color-gunmetal);
+    display: flex;
+    height: 1.5rem;
+    justify-content: center;
+    overflow: visible;
+    width: 2rem;
+  }
+
+  .brand-logo img {
     display: block;
-    height: 2rem;
-    width: 1.5rem;
+    height: 1.75rem;
+    max-width: none;
+    width: 1.2411rem;
   }
 </style>

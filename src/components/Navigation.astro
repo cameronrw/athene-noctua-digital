@@ -4,33 +4,25 @@ import { getTranslations, navigationItems } from "@i18n/ui";
 
 interface Props {
   locale: string;
+  mobile?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, mobile = false } = Astro.props;
 const t = getTranslations(locale);
-const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
-const currentPath = normalizePath(Astro.url.pathname);
-const navItems = navigationItems.map(({ path, label }) => {
-  const href = getRelativeLocaleUrl(locale, path);
-  return {
-    href,
-    label: t[label],
-    isActive: currentPath === normalizePath(href),
-  };
-});
+const navItems = navigationItems.map(({ id, label }) => ({
+  href: `${getRelativeLocaleUrl(locale, "/")}#${id}`,
+  label: t[label],
+}));
 ---
 
-<nav>
+<nav
+  class={mobile ? "mobile-navigation" : undefined}
+  aria-label={t.primaryNavigation}
+>
   <ul>
-    {navItems.map(({ href, label, isActive }) => (
+    {navItems.map(({ href, label }) => (
       <li>
-        <a
-          href={href}
-          class={isActive ? "active" : undefined}
-          aria-current={isActive ? "page" : undefined}
-        >
-          {label}
-        </a>
+        <a href={href}>{label}</a>
       </li>
     ))}
   </ul>
@@ -40,23 +32,30 @@ const navItems = navigationItems.map(({ path, label }) => {
   nav {
     ul {
       display: flex;
-      gap: 1rem;
+      gap: 2.25rem;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
     a {
-      color: var(--color-white);
+      color: var(--color-navigation-muted);
+      font-size: 0.8125rem;
       text-decoration: none;
-
-      &.active {
-        font-weight: normal;
-      }
 
       &:hover,
       &:focus {
         text-decoration: underline;
+      }
+    }
+  }
+
+  .mobile-navigation {
+    @media (width <= 60rem) {
+      ul {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1.25rem;
       }
     }
   }

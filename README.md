@@ -51,6 +51,9 @@ npm run preview
 - `npm run build` runs `astro check` and builds the production site
 - `npm run preview` previews the built site locally
 
+Set `PUBLIC_SHOW_PROJECT_CTA=true` to show the header's "Start a project" CTA.
+The CTA is hidden when the variable is unset or set to any other value.
+
 ## 🔧 Notes
 
 - `astro.config.mjs` configures `i18n` with `defaultLocale: "en"` and `locales: ["en", "el"]`

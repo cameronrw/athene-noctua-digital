@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { getTranslations, navigationItems } from "@i18n/ui";
+import { footerNavigationItems, getTranslations } from "@i18n/ui";
 
 interface Props {
   locale: string;
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-label={t.footerNavigation}>
       <ul>
-        {navigationItems.map(({ path, label }) => (
+        {footerNavigationItems.map(({ path, label }) => (
           <li>
             <a href={getRelativeLocaleUrl(locale, path)}>{t[label]}</a>
           </li>
