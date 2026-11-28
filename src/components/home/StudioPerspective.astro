@@ -15,28 +15,30 @@ const t = getTranslations(locale);
   id="studio"
   aria-labelledby="studio-heading"
 >
-  <figure class="studio-image">
-    <img
-      src="/assets/homepage/studio-collaboration.jpg"
-      alt=""
-      loading="lazy"
-    />
-    <figcaption>{t.homeStudio.imageCaption}</figcaption>
-  </figure>
-  <div class="studio-copy">
-    <div>
-      <HomeSectionLabel number="07" label={t.homeStudio.label} tone="light" />
-      <h2 id="studio-heading">{t.homeStudio.headline}</h2>
-      <p class="studio-description">{t.homeStudio.description}</p>
+  <div class="studio-content">
+    <figure class="studio-image">
+      <img
+        src="/assets/homepage/studio-collaboration.jpg"
+        alt=""
+        loading="lazy"
+      />
+      <figcaption>{t.homeStudio.imageCaption}</figcaption>
+    </figure>
+    <div class="studio-copy">
+      <div>
+        <HomeSectionLabel number="07" label={t.homeStudio.label} tone="light" />
+        <h2 id="studio-heading">{t.homeStudio.headline}</h2>
+        <p class="studio-description">{t.homeStudio.description}</p>
+      </div>
+      <ul class="studio-attributes">
+        {t.homeStudio.attributes.map((attribute) => (
+          <li>
+            <span>{attribute.title}</span>
+            <p>{attribute.description}</p>
+          </li>
+        ))}
+      </ul>
     </div>
-    <ul class="studio-attributes">
-      {t.homeStudio.attributes.map((attribute) => (
-        <li>
-          <span>{attribute.title}</span>
-          <p>{attribute.description}</p>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 
@@ -44,9 +46,15 @@ const t = getTranslations(locale);
   .studio-perspective {
     background-color: var(--color-muted-on-dark);
     color: var(--color-onyx);
-    display: grid;
     grid-column: full-start / full-end;
+  }
+
+  .studio-content {
+    display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    margin-inline: auto;
+    max-width: 100rem;
+    width: 100%;
 
     @media (width <= 60rem) {
       grid-template-columns: 1fr;

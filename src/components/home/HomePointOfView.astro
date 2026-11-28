@@ -15,30 +15,38 @@ const t = getTranslations(locale);
   id="insights"
   aria-labelledby="point-of-view-heading"
 >
-  <div class="point-of-view-copy">
-    <div>
-      <HomeSectionLabel number="06" label={t.homePointOfView.label} />
-      <h2 id="point-of-view-heading">{t.homePointOfView.headline}</h2>
-      <p>{t.homePointOfView.description}</p>
+  <div class="point-of-view-content">
+    <div class="point-of-view-copy">
+      <div>
+        <HomeSectionLabel number="06" label={t.homePointOfView.label} />
+        <h2 id="point-of-view-heading">{t.homePointOfView.headline}</h2>
+        <p>{t.homePointOfView.description}</p>
+      </div>
     </div>
+    <figure class="point-of-view-visual">
+      <img src="/assets/homepage/abstract-visual.jpg" alt="" loading="lazy" />
+      <figcaption>
+        <span class="visual-marker" aria-hidden="true"></span>
+        {t.homePointOfView.visualCaption}
+      </figcaption>
+    </figure>
   </div>
-  <figure class="point-of-view-visual">
-    <img src="/assets/homepage/abstract-visual.jpg" alt="" loading="lazy" />
-    <figcaption>
-      <span class="visual-marker" aria-hidden="true"></span>
-      {t.homePointOfView.visualCaption}
-    </figcaption>
-  </figure>
 </section>
 
 <style>
   .point-of-view {
     background-color: var(--color-contrast-surface);
     color: var(--color-contrast-text);
-    display: grid;
     grid-column: full-start / full-end;
+  }
+
+  .point-of-view-content {
+    display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    margin-inline: auto;
+    max-width: 100rem;
     min-height: 40.625rem;
+    width: 100%;
 
     @media (width <= 60rem) {
       grid-template-columns: 1fr;
