@@ -16,7 +16,12 @@ const t = getTranslations(locale);
   href={getRelativeLocaleUrl(locale, "/")}
 >
   <span class="brand-logo" aria-hidden="true">
-    <img src="/assets/navigation/owl-mark.svg" alt="" />
+    <img class="brand-mark-dark" src="/assets/navigation/owl-mark.svg" alt="" />
+    <img
+      class="brand-mark-light"
+      src="/assets/navigation/owl-mark-light.svg"
+      alt=""
+    />
   </span>
   <span>{t.headerBrand}</span>
 </a>
@@ -24,6 +29,7 @@ const t = getTranslations(locale);
 <style>
   .brand {
     align-items: center;
+    color: var(--color-contrast-text);
     display: flex;
     font-size: 1rem;
     font-weight: normal;
@@ -38,17 +44,18 @@ const t = getTranslations(locale);
   }
 
   .brand-footer {
-    color: var(--color-white);
+    color: var(--color-contrast-text);
 
     &:hover,
     &:focus-visible {
-      color: var(--color-lemon-lime);
+      color: var(--color-contrast-accent);
     }
   }
 
   .brand-logo {
-    --logo-accent: var(--color-lemon-lime);
+    --logo-accent: var(--color-contrast-accent);
 
+    align-items: center;
     color: var(--color-gunmetal);
     display: flex;
     height: 1.5rem;
@@ -58,9 +65,16 @@ const t = getTranslations(locale);
   }
 
   .brand-logo img {
-    display: block;
     height: 1.75rem;
     max-width: none;
     width: 1.2411rem;
+  }
+
+  .brand-mark-dark {
+    display: var(--brand-mark-dark-display);
+  }
+
+  .brand-mark-light {
+    display: var(--brand-mark-light-display);
   }
 </style>

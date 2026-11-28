@@ -18,14 +18,13 @@ const { title, locale } = Astro.props;
     <meta name="description" content="Athene Noctua Digital" />
     <meta name="viewport" content="width=device-width" />
     <script is:inline>
-      let theme;
       try {
-        theme = localStorage.getItem("theme");
-      } catch {
-        theme = null;
-      }
-      if (theme === "light" || theme === "dark") {
-        document.documentElement.dataset.theme = theme;
+        const theme = localStorage.getItem("theme");
+        document.documentElement.dataset.theme =
+          theme === "light" ? "light" : "dark";
+      } catch (error) {
+        console.warn("Unable to read the saved theme preference.", error);
+        document.documentElement.dataset.theme = "dark";
       }
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -58,6 +57,20 @@ const { title, locale } = Astro.props;
     --color-gunmetal: #444;
     --color-olive-leaf: #465700;
     --color-muted-on-dark: #c0c5c1;
+    --color-contrast-surface: var(--color-onyx);
+    --color-contrast-text: var(--color-white);
+    --color-contrast-muted: var(--color-muted-on-dark);
+    --color-contrast-subtle: var(--color-slate-grey);
+    --color-contrast-border: var(--color-graphite);
+    --color-contrast-accent: var(--color-lemon-lime);
+    --color-contrast-accent-thumb: var(--color-onyx);
+    --color-contrast-control-border: var(--color-contrast-surface);
+    --color-contrast-contact-border: transparent;
+    --color-contrast-featured-surface: var(--color-carbon-black);
+    --color-contrast-overlay: rgb(20 20 20 / 87%);
+    --color-image-shade: rgb(20 20 20 / 55%);
+    --brand-mark-dark-display: block;
+    --brand-mark-light-display: none;
     --color-background: light-dark(var(--color-white), var(--color-onyx));
     --color-text: light-dark(var(--color-carbon-black), var(--color-dust-grey));
     --color-link: light-dark(var(--color-onyx), var(--color-white));
@@ -66,16 +79,26 @@ const { title, locale } = Astro.props;
       var(--color-border-light),
       var(--color-gunmetal)
     );
-    --color-accent-link: light-dark(
-      var(--color-olive-leaf),
-      var(--color-lemon-lime)
-    );
-    --color-on-accent: var(--color-onyx);
 
-    color-scheme: light dark;
+    color-scheme: dark;
 
     &[data-theme="light"] {
       color-scheme: light;
+
+      --color-contrast-surface: var(--color-white);
+      --color-contrast-text: var(--color-onyx);
+      --color-contrast-muted: var(--color-charcoal);
+      --color-contrast-subtle: var(--color-charcoal);
+      --color-contrast-border: var(--color-charcoal);
+      --color-contrast-accent: var(--color-olive-leaf);
+      --color-contrast-accent-thumb: var(--color-white);
+      --color-contrast-control-border: var(--color-olive-leaf);
+      --color-contrast-contact-border: var(--color-olive-leaf);
+      --color-contrast-featured-surface: var(--color-white);
+      --color-contrast-overlay: var(--color-white);
+      --color-image-shade: rgb(255 255 255 / 55%);
+      --brand-mark-dark-display: none;
+      --brand-mark-light-display: block;
     }
 
     &[data-theme="dark"] {

@@ -26,11 +26,8 @@ const t = getTranslations(locale);
   );
   const label = document.querySelector<HTMLElement>("[data-theme-label]");
   if (toggle) {
-    const preference = window.matchMedia("(prefers-color-scheme: dark)");
     const syncToggle = () => {
-      toggle.checked =
-        document.documentElement.dataset.theme === "dark" ||
-        (!document.documentElement.dataset.theme && preference.matches);
+      toggle.checked = document.documentElement.dataset.theme === "dark";
       if (label) {
         label.textContent = toggle.checked
           ? (label.dataset.darkLabel ?? "")
@@ -39,15 +36,14 @@ const t = getTranslations(locale);
     };
 
     syncToggle();
-    preference.addEventListener("change", syncToggle);
     toggle.addEventListener("change", () => {
       const theme = toggle.checked ? "dark" : "light";
       document.documentElement.dataset.theme = theme;
       syncToggle();
       try {
         localStorage.setItem("theme", theme);
-      } catch {
-        return;
+      } catch (error) {
+        console.error("Unable to save the theme preference.", error);
       }
     });
   }
@@ -62,7 +58,7 @@ const t = getTranslations(locale);
     white-space: nowrap;
 
     span {
-      color: var(--color-muted-on-dark);
+      color: var(--color-contrast-muted);
       font-size: 0.8125rem;
       letter-spacing: -0.02em;
       line-height: 1rem;
@@ -70,7 +66,7 @@ const t = getTranslations(locale);
 
     input {
       appearance: none;
-      background: var(--color-charcoal);
+      background: var(--color-slate-grey);
       border: 0;
       border-radius: 0.75rem;
       cursor: pointer;
@@ -95,16 +91,16 @@ const t = getTranslations(locale);
       }
 
       &:checked {
-        background-color: var(--color-lemon-lime);
+        background-color: var(--color-contrast-accent);
       }
 
       &:checked::before {
-        background-color: var(--color-onyx);
+        background-color: var(--color-contrast-accent-thumb);
         transform: translateX(1rem);
       }
 
       &:focus-visible {
-        outline: 2px solid var(--color-lemon-lime);
+        outline: 2px solid var(--color-contrast-accent);
         outline-offset: 3px;
       }
     }

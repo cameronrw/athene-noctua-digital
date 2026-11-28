@@ -53,8 +53,8 @@ const {
   }
 
   .button-primary {
-    background: var(--button-primary-background, var(--color-onyx));
-    color: var(--button-primary-color, var(--color-white));
+    background: var(--button-primary-background, var(--color-contrast-surface));
+    color: var(--button-primary-color, var(--color-contrast-text));
 
     &:hover:not(:disabled) {
       background: var(
@@ -76,12 +76,15 @@ const {
     color: var(--button-secondary-color, inherit);
 
     &:hover:not(:disabled) {
-      background: var(--button-secondary-hover-background, var(--color-onyx));
+      background: var(
+        --button-secondary-hover-background,
+        var(--color-contrast-surface)
+      );
       border-color: var(
         --button-secondary-hover-border-color,
-        var(--color-onyx)
+        var(--color-contrast-control-border)
       );
-      color: var(--button-secondary-hover-color, var(--color-white));
+      color: var(--button-secondary-hover-color, var(--color-contrast-text));
       text-decoration: none;
     }
 
@@ -115,8 +118,12 @@ const {
     --button-focus-color: var(--color-onyx);
 
     &:hover:not(:disabled) {
-      background: var(--button-contact-hover-background, var(--color-onyx));
-      color: var(--button-contact-hover-color, var(--color-lemon-lime));
+      background: var(
+        --button-contact-hover-background,
+        var(--color-contrast-surface)
+      );
+      border-color: var(--color-contrast-contact-border);
+      color: var(--button-contact-hover-color, var(--color-contrast-accent));
       text-decoration: none;
     }
   }

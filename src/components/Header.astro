@@ -90,9 +90,9 @@ const showProjectCta = false;
 
 <style>
   header {
-    background-color: var(--color-onyx);
-    border-bottom: 1px solid var(--color-graphite);
-    color: var(--color-white);
+    background-color: var(--color-contrast-surface);
+    border-bottom: 1px solid var(--color-contrast-border);
+    color: var(--color-contrast-text);
     grid-column: full-start / full-end;
   }
 
@@ -142,7 +142,7 @@ const showProjectCta = false;
 
   .project-cta {
     align-items: center;
-    color: var(--color-white);
+    color: var(--color-contrast-text);
     display: flex;
     font-size: 0.8125rem;
     font-weight: 700;
@@ -155,7 +155,7 @@ const showProjectCta = false;
   }
 
   .project-cta::before {
-    background-color: var(--color-lemon-lime);
+    background-color: var(--color-contrast-accent);
     border-radius: 50%;
     content: "";
     flex: none;
@@ -164,7 +164,7 @@ const showProjectCta = false;
   }
 
   .project-cta svg {
-    color: var(--color-lemon-lime);
+    color: var(--color-contrast-accent);
     flex: none;
     height: 1rem;
     width: 1rem;
@@ -173,7 +173,7 @@ const showProjectCta = false;
   .menu-toggle {
     background: none;
     border: 0;
-    color: var(--color-white);
+    color: var(--color-contrast-text);
     cursor: pointer;
     display: none;
     font: inherit;
@@ -198,7 +198,7 @@ const showProjectCta = false;
 
     @media (width <= 60rem) {
       align-items: flex-start;
-      border-top: 1px solid var(--color-graphite);
+      border-top: 1px solid var(--color-contrast-border);
       display: flex;
       flex-direction: column;
       gap: 1.5rem;

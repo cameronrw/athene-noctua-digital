@@ -17,7 +17,7 @@ const { number, label, tone = "dark" } = Astro.props;
 <style>
   .section-label {
     align-items: center;
-    color: var(--label-color, var(--color-muted-on-dark));
+    color: var(--label-color, var(--color-contrast-muted));
     display: flex;
     font-size: 0.6875rem;
     font-weight: 700;
@@ -27,7 +27,7 @@ const { number, label, tone = "dark" } = Astro.props;
   }
 
   .section-rule {
-    background-color: var(--rule-color, var(--color-slate-grey));
+    background-color: var(--rule-color, var(--color-contrast-subtle));
     height: 1px;
     width: 1.75rem;
   }
