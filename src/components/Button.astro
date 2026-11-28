@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"button"> {
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "contact";
   href?: string;
 }
 
@@ -38,16 +38,86 @@ const {
     font: inherit;
     padding: 0.5rem 1rem;
     text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--button-focus-color, currentColor);
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease;
+    }
   }
 
   .button-primary {
     background: var(--button-primary-background, var(--color-onyx));
     color: var(--button-primary-color, var(--color-white));
+
+    &:hover:not(:disabled) {
+      background: var(
+        --button-primary-hover-background,
+        var(--color-lemon-lime)
+      );
+      border-color: var(
+        --button-primary-hover-border-color,
+        var(--color-lemon-lime)
+      );
+      color: var(--button-primary-hover-color, var(--color-onyx));
+      text-decoration: none;
+    }
   }
 
   .button-secondary {
     background: var(--button-secondary-background, transparent);
     border-color: var(--button-secondary-border-color, currentColor);
     color: var(--button-secondary-color, inherit);
+
+    &:hover:not(:disabled) {
+      background: var(--button-secondary-hover-background, var(--color-onyx));
+      border-color: var(
+        --button-secondary-hover-border-color,
+        var(--color-onyx)
+      );
+      color: var(--button-secondary-hover-color, var(--color-white));
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 160ms ease;
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  .button-contact {
+    align-items: center;
+    background: var(--button-contact-background, var(--color-beige));
+    box-sizing: border-box;
+    color: var(--button-contact-color, var(--color-onyx));
+    display: flex;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding: 1rem 1.5rem;
+    text-transform: uppercase;
+    width: 100%;
+
+    --button-focus-color: var(--color-onyx);
+
+    &:hover:not(:disabled) {
+      background: var(--button-contact-hover-background, var(--color-onyx));
+      color: var(--button-contact-hover-color, var(--color-lemon-lime));
+      text-decoration: none;
+    }
   }
 </style>

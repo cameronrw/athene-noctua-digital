@@ -234,6 +234,15 @@ const showArtworkCaption = false;
   .hero-actions .hero-primary {
     --button-primary-background: var(--color-lemon-lime);
     --button-primary-color: var(--color-onyx);
+    --button-primary-hover-background: var(--color-white);
+    --button-primary-hover-border-color: var(--color-white);
+    --button-primary-hover-color: var(--color-onyx);
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: transform 160ms ease;
+      }
+    }
 
     align-items: center;
     border: 0;
@@ -265,6 +274,12 @@ const showArtworkCaption = false;
     @media (width > 60rem) {
       padding-block: 0;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: transform 160ms ease;
+      }
+    }
   }
 
   .hero-actions svg {
@@ -277,6 +292,21 @@ const showArtworkCaption = false;
     color: var(--color-lemon-lime);
     height: 1.0625rem;
     width: 1.0625rem;
+  }
+
+  .hero-secondary:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .hero-primary:hover svg,
+  .hero-primary:focus-visible svg {
+    transform: translate(0.15rem, -0.15rem);
+  }
+
+  .hero-secondary:hover svg,
+  .hero-secondary:focus-visible svg {
+    transform: translateY(0.15rem);
   }
 
   .hero-actions a:focus-visible {

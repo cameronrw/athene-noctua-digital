@@ -4,13 +4,17 @@ import { getTranslations } from "@i18n/ui";
 
 interface Props {
   locale: string;
+  footer?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, footer = false } = Astro.props;
 const t = getTranslations(locale);
 ---
 
-<a class="brand" href={getRelativeLocaleUrl(locale, "/")}>
+<a
+  class:list={["brand", footer && "brand-footer"]}
+  href={getRelativeLocaleUrl(locale, "/")}
+>
   <span class="brand-logo" aria-hidden="true">
     <img src="/assets/navigation/owl-mark.svg" alt="" />
   </span>
@@ -30,6 +34,15 @@ const t = getTranslations(locale);
     &:hover,
     &:focus {
       text-decoration: none;
+    }
+  }
+
+  .brand-footer {
+    color: var(--color-white);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-lemon-lime);
     }
   }
 

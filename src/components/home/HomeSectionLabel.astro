@@ -1,0 +1,39 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  tone?: "light" | "dark";
+}
+
+const { number, label, tone = "dark" } = Astro.props;
+---
+
+<div class="section-label" data-tone={tone}>
+  <span>{number}</span>
+  <span class="section-rule" aria-hidden="true"></span>
+  <span>{label}</span>
+</div>
+
+<style>
+  .section-label {
+    align-items: center;
+    color: var(--label-color, var(--color-muted-on-dark));
+    display: flex;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    gap: 0.625rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .section-rule {
+    background-color: var(--rule-color, var(--color-slate-grey));
+    height: 1px;
+    width: 1.75rem;
+  }
+
+  [data-tone="light"] {
+    --label-color: var(--color-onyx);
+    --rule-color: var(--color-onyx);
+  }
+</style>

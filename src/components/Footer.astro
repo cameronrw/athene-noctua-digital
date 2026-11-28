@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { footerNavigationItems, getTranslations } from "@i18n/ui";
+import Brand from "@components/Brand.astro";
+import { getTranslations } from "@i18n/ui";
 
 interface Props {
   locale: string;
@@ -9,100 +10,154 @@ interface Props {
 const { locale } = Astro.props;
 const t = getTranslations(locale);
 const year = new Date().getFullYear();
+const homeUrl = getRelativeLocaleUrl(locale, "/");
+const exploreLinks = [
+  { href: `${homeUrl}#work`, label: t.work },
+  { href: `${homeUrl}#capabilities`, label: t.capabilities },
+  { href: `${homeUrl}#studio`, label: t.studio },
+  { href: `${homeUrl}#insights`, label: t.insights },
+];
 ---
 
-<footer class="site-grid">
-  <div class="footer-main">
-    <div class="identity">
-      <a class="brand" href={getRelativeLocaleUrl(locale, "/")}>
-        {t.brand}
-      </a>
-      <p>{t.footerDescription}</p>
+<footer>
+  <div class="footer-content">
+    <div class="footer-main">
+      <div class="identity">
+        <Brand locale={locale} footer />
+        <p>{t.footerDescription}</p>
+      </div>
+      <nav aria-label={t.footerNavigation}>
+        <div class="footer-column">
+          <h2>{t.footerExplore}</h2>
+          <ul>
+            {exploreLinks.map(({ href, label }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>{t.footerCompany}</h2>
+          <ul>
+            <li>
+              <a href={getRelativeLocaleUrl(locale, "/about")}>{t.about}</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>{t.footerLocation}</h2>
+          <p>{t.footerLocationValue}</p>
+        </div>
+      </nav>
     </div>
-    <nav aria-label={t.footerNavigation}>
-      <ul>
-        {footerNavigationItems.map(({ path, label }) => (
-          <li>
-            <a href={getRelativeLocaleUrl(locale, path)}>{t[label]}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </div>
-  <div class="footer-bottom">
-    <span>
-      &copy; {year} {t.brand}
-    </span>
-    <span>{t.country}</span>
+    <div class="footer-bottom">
+      <span>
+        &copy; {year} {t.brand}
+      </span>
+      <span>{t.footerLegal}</span>
+    </div>
   </div>
 </footer>
 
 <style>
   footer {
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text);
+    background-color: var(--color-onyx);
+    color: var(--color-white);
   }
 
-  .footer-main,
-  .footer-bottom {
+  .footer-content {
+    box-sizing: border-box;
     display: flex;
-    gap: 1.5rem;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 4.375rem;
+    margin-inline: auto;
+    max-width: 100rem;
+    padding: 4rem 4.5rem 2.25rem;
+    width: 100%;
+
+    @media (width <= 60rem) {
+      gap: 3rem;
+      padding: 3rem 1.5rem 1.5rem;
+    }
   }
 
   .footer-main {
     align-items: flex-start;
-    padding-bottom: 2rem;
+    display: flex;
+    gap: 3rem;
+    justify-content: space-between;
 
-    @media (width <= 36rem) {
+    @media (width <= 60rem) {
       flex-direction: column;
     }
   }
 
-  .brand {
-    color: var(--color-link);
-    font-weight: normal;
-    text-decoration: none;
+  .identity {
+    max-width: 22.5rem;
 
-    &:hover,
-    &:focus-visible {
-      color: var(--color-accent-link);
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+    p {
+      color: var(--color-slate-grey);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      margin: 1.375rem 0 0;
     }
   }
 
-  .identity p {
-    color: var(--color-muted);
-    margin: 0.5rem 0 0;
-  }
-
   nav {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: repeat(3, minmax(7rem, 1fr));
+
     ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
     a {
-      text-decoration: none;
+      color: var(--color-muted-on-dark);
+      font-size: 0.75rem;
+      line-height: 1.9;
 
       &:hover,
       &:focus-visible {
-        color: var(--color-accent-link);
+        color: var(--color-lemon-lime);
         text-decoration: underline;
-        text-underline-offset: 0.2em;
+        text-underline-offset: 0.25em;
       }
     }
+
+    @media (width <= 40rem) {
+      gap: 2rem 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .footer-column h2 {
+    color: var(--color-lemon-lime);
+    font-size: 0.625rem;
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+  }
+
+  .footer-column p {
+    color: var(--color-muted-on-dark);
+    font-size: 0.75rem;
+    margin: 0;
   }
 
   .footer-bottom {
     border-top: 1px solid var(--color-border);
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    padding-top: 1rem;
+    color: var(--color-slate-grey);
+    display: flex;
+    font-size: 0.625rem;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-top: 1.375rem;
+
+    @media (width <= 40rem) {
+      flex-direction: column;
+    }
   }
 </style>

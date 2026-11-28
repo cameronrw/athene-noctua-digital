@@ -1,0 +1,90 @@
+---
+import { getTranslations } from "@i18n/ui";
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section class="trust" aria-label={t.homeTrust.label}>
+  <div class="trust-content">
+    <div class="trust-heading">
+      <h2>{t.homeTrust.label}</h2>
+      <p>{t.homeTrust.note}</p>
+    </div>
+    <ul>
+      {t.homeTrust.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trust {
+    background-color: var(--color-onyx);
+    color: var(--color-white);
+    grid-column: full-start / full-end;
+  }
+
+  .trust-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    margin-inline: auto;
+    max-width: 100rem;
+    padding: 2.5rem 4.5rem;
+    width: 100%;
+
+    @media (width <= 60rem) {
+      padding: 2.25rem 1.5rem;
+    }
+  }
+
+  .trust-heading {
+    align-items: center;
+    color: var(--color-slate-grey);
+    display: flex;
+    font-size: 0.6875rem;
+    gap: 1.5rem;
+    justify-content: space-between;
+    text-transform: uppercase;
+
+    h2,
+    p {
+      font-size: inherit;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    @media (width <= 60rem) {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  .trust ul {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      color: var(--color-muted-on-dark);
+      font-size: clamp(0.875rem, 1.25vw, 1.125rem);
+      letter-spacing: 0.01em;
+    }
+
+    @media (width <= 40rem) {
+      gap: 1.25rem 0.75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
