@@ -1,7 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Button from "@components/Button.astro";
-import HeroArtwork from "@components/HeroArtwork.astro";
 import { getTranslations } from "@i18n/ui";
 
 interface Props {
@@ -13,45 +12,25 @@ const t = getTranslations(locale);
 ---
 
 <section class="home-hero">
-  <div class="home-hero-copy">
-    <h1>
-      <span class="headline">{t.homeHeroHeadline}</span>
-      <span class="headline-emphasis">{t.homeHeroHeadlineEmphasis}</span>
-    </h1>
-    <p class="home-hero-description">{t.homeHeroDescription}</p>
-    <Button variant="primary" href={getRelativeLocaleUrl(locale, "/about")}>
-      {t.about}
-    </Button>
-  </div>
-  <div class="home-hero-artwork">
-    <HeroArtwork locale={locale} />
-  </div>
+  <h1>
+    <span class="headline">{t.homeHeroHeadline}</span>
+    <span class="headline-emphasis">{t.homeHeroHeadlineEmphasis}</span>
+  </h1>
+  <p class="home-hero-description">{t.homeHeroDescription}</p>
+  <Button variant="primary" href={getRelativeLocaleUrl(locale, "/about")}>
+    {t.about}
+  </Button>
 </section>
 
 <style>
   .home-hero {
-    display: grid;
-    grid-column: full-start / full-end;
-    grid-template-columns: subgrid;
-    row-gap: 3rem;
-  }
-
-  .home-hero-copy {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    grid-column: content-start / content-end;
 
     > * {
       margin: 0;
     }
-  }
-
-  .home-hero-artwork {
-    aspect-ratio: 4 / 5;
-    grid-column: full-start / full-end;
-    inline-size: 100%;
-    max-block-size: 47.5rem;
   }
 
   .headline {
@@ -73,35 +52,5 @@ const t = getTranslations(locale);
 
   .home-hero-description {
     font-size: 1.25rem;
-  }
-
-  @media (width >= 80rem) {
-    /* Splits the content track 61/39 like the Figma hero; the artwork runs
-       from the split to the viewport edge. */
-    .home-hero {
-      grid-template-columns:
-        [full-start] minmax(var(--site-content-gutter), 1fr)
-        [content-start] minmax(0, calc(var(--site-content-max) * 0.61))
-        [split] minmax(0, calc(var(--site-content-max) * 0.39))
-        [content-end] minmax(var(--site-content-gutter), 1fr)
-        [full-end];
-    }
-
-    .home-hero-copy {
-      align-self: center;
-      grid-column: content-start / split;
-      padding-inline-end: 3rem;
-    }
-
-    .home-hero-artwork {
-      --hero-art-focus: 18.5rem 45%;
-      --hero-art-margin-inline: 0 auto;
-
-      aspect-ratio: auto;
-      block-size: 47.5rem;
-      border-end-start-radius: 1rem;
-      border-start-start-radius: 1rem;
-      grid-column: split / full-end;
-    }
   }
 </style>

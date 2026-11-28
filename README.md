@@ -44,16 +44,12 @@ npm install
 npm run dev
 npm run build
 npm run preview
-npm run test
-npm run test:e2e
 ```
 
 - `npm install` installs dependencies
 - `npm run dev` starts the Astro development server
 - `npm run build` runs `astro check` and builds the production site
 - `npm run preview` previews the built site locally
-- `npm run test` runs the Vitest unit tests
-- `npm run test:e2e` builds the site and runs the Playwright tests in Chromium (first run `npx playwright install --with-deps chromium`)
 
 ## 🔧 Notes
 
