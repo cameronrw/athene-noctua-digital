@@ -51,6 +51,22 @@ npm run preview
 - `npm run build` runs `astro check` and builds the production site
 - `npm run preview` previews the built site locally
 
+## Cloudflare deployment
+
+The site can be deployed as static assets on Cloudflare Workers; it does not need
+an Astro adapter. Connect the GitHub repository through Workers & Pages using:
+
+- Worker name: `athene-noctua-digital`
+- Root directory: repository root
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Production branch: the branch you use for production releases
+
+Workers Builds uses the Node version in `.node-version`. The Wrangler
+configuration deploys `dist/`, and `public/_redirects` supplies the HTTP
+redirect from `/` to `/en/`. Test the `workers.dev` deployment before moving
+the production domain.
+
 The home hero uses a full-width dark atmospheric stage, with a centered
 1600px content area on desktop and stacked copy/artwork at widths up to 960px.
 Its copy is localized in `src/i18n/ui.ts`, and its Figma assets are stored in
