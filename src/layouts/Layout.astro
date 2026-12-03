@@ -41,8 +41,8 @@ const { title, locale } = Astro.props;
 </html>
 <style is:global>
   :root {
-    --site-content-max: 100%;
-    --site-content-gutter: 1rem;
+    --site-content-max: 91rem;
+    --site-content-gutter: 1.5rem;
     --color-lemon-lime: #e2e800;
     --color-beige: #eaf0ce;
     --color-silver: #a8a8a8;
@@ -105,14 +105,8 @@ const { title, locale } = Astro.props;
       color-scheme: dark;
     }
 
-    @media (width >= 48rem) {
-      --site-content-max: 64rem;
-      --site-content-gutter: 2rem;
-    }
-
-    @media (width >= 80rem) {
-      --site-content-max: 72rem;
-      --site-content-gutter: 3rem;
+    @media (width > 60rem) {
+      --site-content-gutter: 4.5rem;
     }
   }
 
