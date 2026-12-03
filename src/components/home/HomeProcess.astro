@@ -1,0 +1,169 @@
+---
+import { getTranslations } from "@i18n/ui";
+import HomeSectionLabel from "@components/home/HomeSectionLabel.astro";
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section class="process" aria-labelledby="process-heading">
+  <div class="process-content">
+    <div class="process-intro">
+      <div>
+        <HomeSectionLabel number="04" label={t.homeProcess.label} />
+        <h2 id="process-heading">{t.homeProcess.headline}</h2>
+      </div>
+      <p>{t.homeProcess.description}</p>
+    </div>
+    <ol class="process-steps">
+      {t.homeProcess.steps.map((step, index) => (
+        <li
+          class:list={["process-step", index === 1 && "process-step-featured"]}
+        >
+          <div class="step-top">
+            <span>0{index + 1}</span>
+            <span class="step-signal" aria-hidden="true"></span>
+          </div>
+          <div class="step-copy">
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+          <p class="step-duration">{step.duration}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process {
+    background-color: var(--color-contrast-surface);
+    color: var(--color-contrast-text);
+    grid-column: full-start / full-end;
+  }
+
+  .process-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-inline: auto;
+    max-width: 100rem;
+    padding: 7rem 4.5rem;
+    width: 100%;
+
+    @media (width <= 60rem) {
+      gap: 2rem;
+      padding: 4rem 1.5rem;
+    }
+  }
+
+  .process-intro {
+    align-items: flex-end;
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+
+    h2 {
+      font-size: clamp(2.5rem, 4.45vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.03;
+      margin: 1.5rem 0 0;
+    }
+
+    > p {
+      color: var(--color-contrast-subtle);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      margin: 0 0 0.25rem;
+      max-width: 21.25rem;
+    }
+
+    @media (width <= 60rem) {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+
+  .process-steps {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @media (width <= 60rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (width <= 40rem) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .process-step {
+    background-color: var(--color-contrast-surface);
+    border: 1px solid var(--color-contrast-border);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 22.5rem;
+    padding: 1.5rem 1.25rem 1.375rem;
+
+    @media (width <= 40rem) {
+      min-height: 15rem;
+    }
+  }
+
+  .process-step-featured {
+    background-color: var(--color-contrast-featured-surface);
+    border-color: var(--color-contrast-accent);
+  }
+
+  .step-top {
+    align-items: center;
+    color: var(--color-contrast-accent);
+    display: flex;
+    font-size: 0.6875rem;
+    justify-content: space-between;
+  }
+
+  .step-signal {
+    background-color: var(--color-contrast-accent);
+    border-radius: 50%;
+    height: 0.5rem;
+    width: 0.5rem;
+  }
+
+  .step-copy {
+    h3 {
+      font-size: 1.6875rem;
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0 0 1.125rem;
+    }
+
+    p {
+      color: var(--color-contrast-muted);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+  }
+
+  .step-duration {
+    color: var(--color-contrast-subtle);
+    font-size: 0.625rem;
+    font-weight: 700;
+    margin: 1.75rem 0 0;
+    text-transform: uppercase;
+  }
+</style>

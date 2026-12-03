@@ -1,0 +1,80 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getTranslations } from "@i18n/ui";
+
+interface Props {
+  locale: string;
+  footer?: boolean;
+}
+
+const { locale, footer = false } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<a
+  class:list={["brand", footer && "brand-footer"]}
+  href={getRelativeLocaleUrl(locale, "/")}
+>
+  <span class="brand-logo" aria-hidden="true">
+    <img class="brand-mark-dark" src="/assets/navigation/owl-mark.svg" alt="" />
+    <img
+      class="brand-mark-light"
+      src="/assets/navigation/owl-mark-light.svg"
+      alt=""
+    />
+  </span>
+  <span>{t.headerBrand}</span>
+</a>
+
+<style>
+  .brand {
+    align-items: center;
+    color: var(--color-contrast-text);
+    display: flex;
+    font-size: 1rem;
+    font-weight: normal;
+    gap: 0.75rem;
+    margin: 0;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus {
+      text-decoration: none;
+    }
+  }
+
+  .brand-footer {
+    color: var(--color-contrast-text);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-contrast-accent);
+    }
+  }
+
+  .brand-logo {
+    --logo-accent: var(--color-contrast-accent);
+
+    align-items: center;
+    color: var(--color-gunmetal);
+    display: flex;
+    height: 1.5rem;
+    justify-content: center;
+    overflow: visible;
+    width: 2rem;
+  }
+
+  .brand-logo img {
+    height: 1.75rem;
+    max-width: none;
+    width: 1.2411rem;
+  }
+
+  .brand-mark-dark {
+    display: var(--brand-mark-dark-display);
+  }
+
+  .brand-mark-light {
+    display: var(--brand-mark-light-display);
+  }
+</style>

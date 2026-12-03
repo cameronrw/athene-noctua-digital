@@ -1,0 +1,400 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import ArrowDown from "@assets/icons/arrow-down.svg";
+import ArrowUpRight from "@assets/icons/arrow-up-right.svg";
+import Button from "@components/Button.astro";
+import { getTranslations } from "@i18n/ui";
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const showArtworkCaption = false;
+---
+
+<section class="home-hero" aria-labelledby="home-hero-heading">
+  <div class="hero-content">
+    <div class="hero-copy">
+      <div class="headline-group">
+        <div class="hero-metadata">
+          <p class="studio-tag">
+            <span>{t.homeHeroStudio}</span>
+          </p>
+          <p class="established">{t.homeHeroEstablished}</p>
+        </div>
+        <h1 id="home-hero-heading">
+          <span class="headline">{t.homeHeroHeadline}</span>
+          <span class="headline-emphasis">{t.homeHeroHeadlineEmphasis}</span>
+        </h1>
+        <p class="home-hero-description">{t.homeHeroDescription}</p>
+      </div>
+      <div class="hero-actions">
+        <Button
+          variant="primary"
+          class="hero-primary"
+          href={getRelativeLocaleUrl(locale, "/about")}
+        >
+          <span>{t.homeHeroDiscussBrief}</span>
+          <ArrowUpRight aria-hidden="true" />
+        </Button>
+        <a
+          class="hero-secondary"
+          href={getRelativeLocaleUrl(locale, "/explore")}
+        >
+          <span>{t.homeHeroExploreWork}</span>
+          <ArrowDown aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+    <figure class="hero-artwork">
+      <img
+        class="data-sculpture"
+        src="/assets/home-hero/data-sculpture.png"
+        alt=""
+        fetchpriority="high"
+      />
+      {showArtworkCaption && (
+        <figcaption class="artwork-caption">
+          <p class="artwork-label">ATHENE SIGNAL / 001</p>
+          <p>{t.homeHeroArtworkCaption}</p>
+        </figcaption>
+      )}
+    </figure>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    --color-hero-atmosphere: rgb(14 26 27 / 65%);
+
+    background:
+      radial-gradient(
+        ellipse 41.67% 41.67% at center,
+        var(--color-hero-atmosphere),
+        transparent
+      ),
+      var(--color-onyx);
+    color: var(--color-white);
+    grid-column: full-start / full-end;
+  }
+
+  .hero-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-inline: auto;
+    max-width: 100rem;
+    width: 100%;
+
+    @media (width > 60rem) {
+      flex-direction: row;
+      min-height: 47.5rem;
+      padding-left: 4.5rem;
+    }
+  }
+
+  .hero-copy {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    min-width: 0;
+    padding: 2.5rem 1.5rem 0.75rem;
+
+    @media (width > 60rem) {
+      flex: 1;
+      justify-content: space-between;
+      padding: 5rem 3rem 3.25rem 0;
+    }
+  }
+
+  .headline-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 46.375rem;
+
+    @media (width > 60rem) {
+      gap: 1.375rem;
+      width: 100%;
+    }
+  }
+
+  .hero-metadata {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    @media (width > 60rem) {
+      align-items: center;
+      flex-flow: row wrap;
+      justify-content: space-between;
+    }
+  }
+
+  .studio-tag {
+    align-items: center;
+    border: 1px solid var(--color-graphite);
+    border-radius: 999px;
+    color: var(--color-muted-on-dark);
+    display: flex;
+    font-size: 0.6875rem;
+    gap: 0.5rem;
+    line-height: 0.8125rem;
+    margin: 0;
+    padding: 0.4375rem 0.6875rem;
+    text-transform: uppercase;
+
+    &::before {
+      background-color: var(--color-lemon-lime);
+      border-radius: 50%;
+      content: "";
+      flex: none;
+      height: 0.375rem;
+      width: 0.375rem;
+    }
+  }
+
+  .established {
+    color: var(--color-slate-grey);
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    margin: 0;
+  }
+
+  h1 {
+    display: flex;
+    flex-direction: column;
+    font-weight: 400;
+    gap: 0.25rem;
+    letter-spacing: -2px;
+    margin: 0;
+    overflow-wrap: break-word;
+
+    @media (width > 60rem) {
+      gap: 0;
+      letter-spacing: normal;
+    }
+  }
+
+  .headline {
+    display: block;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: clamp(2.375rem, 12.05vw, 2.9375rem);
+    line-height: 0.93;
+    text-transform: uppercase;
+
+    @media (width > 60rem) {
+      font-size: clamp(2.9375rem, 11.54vw - 4.3846rem, 6rem);
+    }
+  }
+
+  .headline-emphasis {
+    color: var(--color-lemon-lime);
+    display: block;
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: clamp(3rem, 14.87vw, 3.625rem);
+    font-style: italic;
+    line-height: 1;
+
+    @media (width > 60rem) {
+      font-size: clamp(3.625rem, 10.82vw - 3.3rem, 6.4375rem);
+      line-height: 0.95;
+    }
+  }
+
+  .home-hero-description {
+    color: var(--color-muted-on-dark);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 36.25rem;
+
+    @media (width > 60rem) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    @media (width > 60rem) {
+      align-items: center;
+      flex-flow: row wrap;
+      gap: 1.75rem;
+    }
+  }
+
+  .hero-actions .hero-primary {
+    --button-primary-background: var(--color-lemon-lime);
+    --button-primary-color: var(--color-onyx);
+    --button-primary-hover-background: var(--color-white);
+    --button-primary-hover-border-color: var(--color-white);
+    --button-primary-hover-color: var(--color-onyx);
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: transform 160ms ease;
+      }
+    }
+
+    align-items: center;
+    border: 0;
+    box-sizing: border-box;
+    display: flex;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    gap: 0.5rem;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding: 1rem 1.5rem;
+    text-transform: uppercase;
+    width: 100%;
+
+    @media (width > 60rem) {
+      gap: 0;
+      width: auto;
+    }
+  }
+
+  .hero-secondary {
+    align-items: center;
+    color: var(--color-white);
+    display: flex;
+    font-size: 0.8125rem;
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+
+    @media (width > 60rem) {
+      padding-block: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: transform 160ms ease;
+      }
+    }
+  }
+
+  .hero-actions svg {
+    flex: none;
+    height: 1.125rem;
+    width: 1.125rem;
+  }
+
+  .hero-secondary svg {
+    color: var(--color-lemon-lime);
+    height: 1.0625rem;
+    width: 1.0625rem;
+  }
+
+  .hero-secondary:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .hero-primary:hover svg,
+  .hero-primary:focus-visible svg {
+    transform: translate(0.15rem, -0.15rem);
+  }
+
+  .hero-secondary:hover svg,
+  .hero-secondary:focus-visible svg {
+    transform: translateY(0.15rem);
+  }
+
+  .hero-actions a:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 4px;
+  }
+
+  .hero-artwork {
+    height: 26.25rem;
+    margin: 0;
+    position: relative;
+
+    @media (width > 60rem) {
+      align-self: stretch;
+      flex: none;
+      height: auto;
+      width: clamp(24rem, 40.139vw, 36.125rem);
+    }
+  }
+
+  .data-sculpture {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+
+    @media (width > 60rem) {
+      inset: 0;
+      position: absolute;
+    }
+  }
+
+  .hero-artwork::after {
+    background:
+      linear-gradient(
+        180deg,
+        var(--color-onyx),
+        transparent 12%,
+        transparent 88%,
+        var(--color-onyx)
+      ),
+      linear-gradient(
+        90deg,
+        var(--color-onyx),
+        transparent 17%,
+        transparent 83%,
+        var(--color-onyx)
+      );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .artwork-caption {
+    background: color-mix(in srgb, var(--color-onyx) 85%, transparent);
+    border: 1px solid var(--color-graphite);
+    bottom: 1.5rem;
+    box-sizing: border-box;
+    color: var(--color-muted-on-dark);
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    gap: 0.5rem;
+    left: 1.5rem;
+    line-height: 1.45;
+    min-height: 5.625rem;
+    padding: 1rem;
+    position: absolute;
+    right: 1.5rem;
+    z-index: 1;
+
+    p {
+      margin: 0;
+    }
+
+    @media (width > 60rem) {
+      bottom: 1.75rem;
+      left: 1.75rem;
+      min-height: 0;
+      right: auto;
+      width: 18.75rem;
+    }
+  }
+
+  .artwork-label {
+    color: var(--color-lemon-lime);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: normal;
+  }
+</style>

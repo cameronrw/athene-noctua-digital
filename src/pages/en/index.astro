@@ -1,20 +1,30 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import { Content } from "@content/en/index.md";
+import HomeHero from "@components/HomeHero.astro";
+import HomeTicker from "@components/home/HomeTicker.astro";
+import HomePositioning from "@components/home/HomePositioning.astro";
+import HomeTrust from "@components/home/HomeTrust.astro";
+import SelectedWork from "@components/home/SelectedWork.astro";
+import Capabilities from "@components/home/Capabilities.astro";
+import HomeProcess from "@components/home/HomeProcess.astro";
+import HomePrinciples from "@components/home/HomePrinciples.astro";
+import HomePointOfView from "@components/home/HomePointOfView.astro";
+import StudioPerspective from "@components/home/StudioPerspective.astro";
+import HomeContact from "@components/home/HomeContact.astro";
 ---
 
 <Layout title="Athene Noctua Digital" locale="en">
-  <main>
-    <h1 class="Heading">Athene Noctua Digital</h1>
-    <Content />
+  <main class="site-grid">
+    <HomeHero locale="en" />
+    <HomeTicker locale="en" />
+    <HomePositioning locale="en" />
+    <HomeTrust locale="en" />
+    <SelectedWork locale="en" />
+    <Capabilities locale="en" />
+    <HomeProcess locale="en" />
+    <HomePrinciples locale="en" />
+    <HomePointOfView locale="en" />
+    <StudioPerspective locale="en" />
+    <HomeContact locale="en" />
   </main>
 </Layout>
-
-<style>
-  main {
-    padding: 1rem;
-  }
-  .Heading {
-    font-size: 2rem;
-  }
-</style>

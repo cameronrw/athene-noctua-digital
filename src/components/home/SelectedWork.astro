@@ -1,0 +1,222 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getTranslations } from "@i18n/ui";
+import CallToAction from "@components/home/CallToAction.astro";
+import HomeSectionLabel from "@components/home/HomeSectionLabel.astro";
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const capabilitiesUrl = `${getRelativeLocaleUrl(locale, "/")}#capabilities`;
+---
+
+<section class="selected-work" id="work" aria-labelledby="work-heading">
+  <div class="work-content">
+    <div class="work-intro">
+      <div>
+        <HomeSectionLabel number="02" label={t.homeWork.label} />
+        <h2 id="work-heading">{t.homeWork.headline}</h2>
+      </div>
+      <p class="work-description">{t.homeWork.description}</p>
+    </div>
+    <div class="work-projects">
+      {t.homeWork.projects.map((project, index) => (
+        <article
+          class:list={["project", index % 2 === 1 && "project-reversed"]}
+        >
+          <img src={project.image} alt="" loading="lazy" />
+          <div class="project-copy">
+            <p class="project-meta">
+              <span>0{index + 1} / 03</span>
+              <span>{project.category}</span>
+            </p>
+            <div class="project-heading">
+              <p class="project-name">{project.name}</p>
+              <h3>{project.headline}</h3>
+              <p class="project-description">{project.description}</p>
+            </div>
+            <CallToAction href={capabilitiesUrl}>
+              {t.homeWork.link}
+            </CallToAction>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="work-footer">
+      <p>{t.homeWork.closing}</p>
+      <CallToAction href={capabilitiesUrl}>{t.homeWork.allWork}</CallToAction>
+    </div>
+  </div>
+</section>
+
+<style>
+  .selected-work {
+    --cta-color: var(--color-contrast-text);
+    --cta-icon-color: var(--color-contrast-accent);
+
+    background-color: var(--color-contrast-surface);
+    color: var(--color-contrast-text);
+    grid-column: full-start / full-end;
+  }
+
+  .work-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    margin-inline: auto;
+    max-width: 100rem;
+    padding: 7rem 4.5rem;
+    width: 100%;
+
+    @media (width <= 60rem) {
+      gap: 2rem;
+      padding: 4rem 1.5rem;
+    }
+  }
+
+  .work-intro {
+    align-items: flex-end;
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+
+    h2 {
+      font-size: clamp(2.5rem, 4.45vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin: 1.5rem 0 0;
+      max-width: 47rem;
+    }
+
+    @media (width <= 60rem) {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+
+  .work-description {
+    color: var(--color-contrast-subtle);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin: 0 0 0.25rem;
+    max-width: 21.25rem;
+  }
+
+  .work-projects {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project {
+    align-items: stretch;
+    border-top: 1px solid var(--color-contrast-border);
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    padding-block: 2.5rem;
+
+    > img {
+      aspect-ratio: 1.95;
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    @media (width <= 60rem) {
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      padding-block: 1.5rem;
+
+      > img {
+        aspect-ratio: 1.425;
+      }
+    }
+  }
+
+  .project-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding-block: 0.5rem;
+  }
+
+  .project-reversed {
+    .project-copy {
+      order: -1;
+    }
+
+    @media (width <= 60rem) {
+      .project-copy {
+        order: initial;
+      }
+    }
+  }
+
+  .project-meta {
+    align-items: center;
+    color: var(--color-contrast-subtle);
+    display: flex;
+    font-size: 0.625rem;
+    gap: 1rem;
+    justify-content: space-between;
+    margin: 0 0 1.5rem;
+    text-transform: uppercase;
+
+    span:first-child {
+      color: var(--color-contrast-accent);
+      flex: none;
+      font-weight: 700;
+    }
+  }
+
+  .project-name {
+    color: var(--color-contrast-muted);
+    font-size: 0.8125rem;
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+  }
+
+  .project-heading h3 {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    margin: 0;
+    max-width: 35rem;
+  }
+
+  .project-description {
+    color: var(--color-contrast-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin: 1rem 0 1.5rem;
+    max-width: 35rem;
+  }
+
+  .work-footer {
+    align-items: center;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+
+    p {
+      color: var(--color-contrast-muted);
+      font-family: var(--font-lora), Georgia, serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      margin: 0;
+    }
+
+    @media (width <= 40rem) {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
