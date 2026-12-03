@@ -60,7 +60,13 @@ an Astro adapter. Connect the GitHub repository through Workers & Pages using:
 - Root directory: repository root
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
+- Non-production branch deploy command: `npx wrangler preview`
 - Production branch: the branch you use for production releases
+
+The Wrangler configuration includes an empty `previews` block, required by
+`wrangler preview`. Static assets and compatibility settings stay at the top
+level and apply to previews too. Use `wrangler deploy`, not `wrangler preview`,
+for the production deploy command.
 
 Workers Builds uses the Node version in `.node-version`. The Wrangler
 configuration deploys `dist/`, and `public/_redirects` supplies the HTTP
